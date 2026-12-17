@@ -1,135 +1,164 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Portfolio of Dhivya Dharshini, CSE student at SRM TRP Engineering College.">
-<title>Dhivya Dharshini | Aspiring Software Developer</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dhivya Dharshini - Student Portfolio">
+  <title>Dhivya Dharshini | Portfolio</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="nav-wrap">
-<nav class="nav" aria-label="Main navigation">
-<a href="#about" class="logo">DD</a>
-<button id="menuBtn" class="icon-btn menu" aria-label="Toggle menu" aria-expanded="false">☰</button>
-<ul id="navLinks" class="links">
-<li><a href="#about">Home</a></li>
-<li><a href="#education">Education</a></li>
-<li><a href="#skills">Skills</a></li>
-<li><a href="#projects">Projects</a></li>
-<li><a href="#experience">Experience</a></li>
-<li><a href="#certifications">Certifications</a></li>
-<li><a href="#coding">Coding Profiles</a></li>
-<li><a href="#contact">Contact</a></li>
-</ul>
-<button id="themeBtn" class="icon-btn" aria-label="Toggle theme">🌓</button>
-</nav>
+
+<header>
+  <nav class="navbar">
+    <a href="#home" class="logo">DD.</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+    <div class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#certifications">Certificates</a>
+      <a href="#achievements">Achievements</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <button id="themeBtn" class="theme-btn" aria-label="Toggle theme">🌙</button>
+  </nav>
 </header>
 
 <main>
-<section id="about" class="hero">
-<div class="wrap hero-grid">
-<div>
-<h1>Hi, I'm <span class="grad">Dhivya Dharshini</span></h1>
-<p class="sub">Computer Science Engineering Student | Aspiring Software Developer</p>
-<p>I enjoy exploring programming, developing websites, solving coding problems and building technology-based solutions. I am currently strengthening my Java, Python and Frontend Development skills while working on academic and personal projects.</p>
-<p class="muted">I am a Computer Science and Engineering student interested in software development, problem-solving and modern web technologies. I continuously improve my programming knowledge through coding challenges, technical learning and hands-on projects.</p>
-<div class="btns">
-<a class="btn" href="#projects">View My Projects</a>
-<a class="btn ghost" href="resume.pdf" download>Download Resume</a>
-<a class="btn ghost" href="https://github.com/your-username" target="_blank" rel="noopener noreferrer">GitHub</a>
-<a class="btn ghost" href="https://www.linkedin.com/in/your-profile" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-</div>
-</div>
-<div class="photo" aria-label="Profile photo placeholder">
-<span>Profile photo</span>
-</div>
-</div>
-</section>
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <p class="eyebrow">WELCOME TO MY PORTFOLIO</p>
+      <h1>Hi, I'm <span>Dhivya Dharshini</span></h1>
+      <h2>Student | Aspiring Developer</h2>
+      <p>Passionate about learning technology, programming and building creative projects.</p>
+      <a href="#contact" class="btn">Contact Me</a>
+      <a href="#about" class="btn btn-outline">Explore More</a>
+    </div>
+  </section>
 
-<section id="education" class="sec"><div class="wrap">
-<h2>Education</h2>
-<div class="timeline">
-<article class="card"><h3>B.E. Computer Science and Engineering</h3>
-<p>SRM TRP Engineering College, Trichy · Anna University</p>
-<p>Currently pursuing 3rd year · Expected graduation: <span class="edit">2028</span></p>
-<p>CGPA: <span class="edit">[Add your actual CGPA]</span></p></article>
-<article class="card"><h3>12th Standard</h3><p>77.83%</p></article>
-<article class="card"><h3>10th Standard</h3><p>82.6%</p></article>
-</div></div></section>
+  <section id="about" class="section">
+    <div class="container">
+      <h2 class="section-title">About Me</h2>
+      <p class="section-intro">
+        I am a student interested in programming, software development
+        and emerging technologies. I enjoy learning new skills,
+        solving coding problems and developing projects.
+      </p>
+    </div>
+  </section>
 
-<section id="skills" class="sec alt"><div class="wrap">
-<h2>Technical Skills</h2>
-<div class="grid">
-<article class="card"><h3>☕ Programming Languages</h3><p class="tags"><span>Java</span><span>Python</span><span>C</span></p></article>
-<article class="card"><h3>🌐 Frontend Development</h3><p class="tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span></p></article>
-<article class="card"><h3>🛠 Tools &amp; Platforms</h3><p class="tags"><span>Git</span><span>GitHub</span><span>VS Code</span></p></article>
-<article class="card"><h3>🧠 Other Skills</h3><p class="tags"><span>Problem Solving</span><span>Data Structures and Algorithms</span><span>Object-Oriented Programming</span><span>Basic Networking Concepts</span></p></article>
-</div></div></section>
+  <section id="education" class="section alternate">
+    <div class="container">
+      <h2 class="section-title">Education</h2>
+      <div class="card">
+        <h3>Academic Profile</h3>
+        <p><strong>CGPA:</strong> 8.59</p>
+        <p>Focused on continuous learning and technical development.</p>
+        <p class="note">Add your college name, degree and graduation year here.</p>
+      </div>
+    </div>
+  </section>
 
-<section id="projects" class="sec"><div class="wrap">
-<h2>Projects</h2>
-<div class="grid">
-<article class="card proj"><h3>Shopping List Web Application</h3><p>A simple shopping list app built during my Front End Development learning journey. Features include adding items, displaying the list and an interactive interface.</p><p class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></p><p class="status">Status: Learning project / In progress</p></article>
-<article class="card proj"><h3>Distance Vector Routing</h3><p>An academic computer networking project implemented in Java to understand the Distance Vector Routing algorithm.</p><p class="tags"><span>Java</span></p><p class="status">Status: Academic project</p></article>
-<article class="card proj"><h3>Compiler Design: Algebraic Optimization</h3><p>An academic project implementing algebraic optimization concepts in compiler design.</p><p class="tags"><span>C</span></p><p class="status">Status: Academic project</p></article>
-<article class="card proj"><h3>CampusPilot: AI Student Assistant</h3><p>A project concept to help students manage academic life through class and assignment tracking, reminders, scholarship deadline tracking and AI-powered assistance.</p><p class="tags"><span>Concept</span></p><p class="status">Status: Project concept / Prototype not implemented</p></article>
-<article class="card proj"><h3>AI Fee / Scholarship Deadline Loss Preventer</h3><p>A proposed solution to help students avoid missing fee payment and scholarship application deadlines through reminders and deadline tracking.</p><p class="tags"><span>Concept</span></p><p class="status">Status: Project idea / Concept</p></article>
-</div></div></section>
+  <section id="skills" class="section">
+    <div class="container">
+      <h2 class="section-title">My Skills</h2>
+      <div class="card-grid">
+        <div class="card"><h3>Programming</h3><p>Add your programming languages.</p></div>
+        <div class="card"><h3>Web Development</h3><p>HTML, CSS and JavaScript</p></div>
+        <div class="card"><h3>Technology</h3><p>Robotics and emerging technologies</p></div>
+      </div>
+    </div>
+  </section>
 
-<section id="experience" class="sec alt"><div class="wrap">
-<h2>Experience</h2>
-<article class="card"><h3>Full Stack Development Internship</h3>
-<p>Participated in a Full Stack Development internship opportunity and explored practical software development learning.</p>
-<ul class="fields">
-<li>Organization: <span class="edit">[Add organization]</span></li>
-<li>Duration: <span class="edit">[Add duration and dates]</span></li>
-<li>Responsibilities: <span class="edit">[Add actual responsibilities]</span></li>
-<li>Skills learned: <span class="edit">[Add skills learned]</span></li>
-</ul></article>
-<article class="card"><h3>Future internships &amp; practical experience</h3><p class="edit">[Add future internships, hackathons or open-source work when completed]</p></article>
-</div></section>
+  <section id="projects" class="section alternate">
+    <div class="container">
+      <h2 class="section-title">My Projects</h2>
+      <div class="card">
+        <h3>Portfolio Website</h3>
+        <p>A personal portfolio website developed using HTML, CSS and JavaScript.</p>
+        <a href="https://github.com/" target="_blank" rel="noopener">Explore GitHub</a>
+      </div>
+      <p class="note">Add your other project names and descriptions here.</p>
+    </div>
+  </section>
 
-<section id="certifications" class="sec"><div class="wrap">
-<h2>Certifications &amp; Learning</h2>
-<div class="grid">
-<article class="card"><h3>Full Stack Development Internship</h3><p>Issuer: <span class="edit">[Add organization]</span><br>Date: <span class="edit">[Add date]</span><br><a href="#" aria-label="Internship credential link">Credential link</a></p></article>
-<article class="card"><h3>Frontend Development, freeCodeCamp</h3><p>Status: Course in progress<br>Date: <span class="edit">[Add date when completed]</span></p></article>
-<article class="card"><h3>IBM Prompt Engineering</h3><p>Status: Learning<br>Date: <span class="edit">[Add date]</span></p></article>
-<article class="card"><h3>Technical webinars &amp; workshops</h3><p>Issuer: <span class="edit">[Add organization]</span><br>Date: <span class="edit">[Add date]</span></p></article>
-</div></div></section>
+  <section id="experience" class="section">
+    <div class="container">
+      <h2 class="section-title">Internship Experience</h2>
+      <div class="card">
+        <span class="tag">15 Days</span>
+        <h3>Robotics Internship</h3>
+        <h4>Kodachy</h4>
+        <p><strong>Duration:</strong> 15 Days</p>
+        <p>Completed a 15-day internship in the field of Robotics.</p>
+      </div>
+    </div>
+  </section>
 
-<section id="coding" class="sec alt"><div class="wrap">
-<h2>Coding Profiles</h2>
-<div class="grid">
-<article class="card"><h3>LeetCode</h3><p>Solving practice problems.</p><p>Problems solved: <span class="edit">[Add actual count]</span></p><a href="#" target="_blank" rel="noopener noreferrer">Profile link</a></article>
-<article class="card"><h3>CodeChef</h3><p>Participating in coding practice.</p><p>Rating: <span class="edit">[Add actual rating]</span></p><a href="#" target="_blank" rel="noopener noreferrer">Profile link</a></article>
-<article class="card"><h3>GitHub</h3><p>Projects and learning code.</p><p>Repositories: <span class="edit">[Add actual count]</span></p><a href="https://github.com/your-username" target="_blank" rel="noopener noreferrer">Profile link</a></article>
-</div></div></section>
+  <section id="certifications" class="section alternate">
+    <div class="container">
+      <h2 class="section-title">Certifications</h2>
+      <div class="card">
+        <h3>Robotics Internship Certificate</h3>
+        <p><strong>Organization:</strong> Kodachy</p>
+        <p><strong>Duration:</strong> 15 Days</p>
+        <p><strong>Certificate received:</strong> 15 December</p>
+        <p class="note">Add your certificate image or document link here.</p>
+      </div>
+    </div>
+  </section>
 
-<section id="contact" class="sec"><div class="wrap narrow">
-<h2>Contact</h2>
-<p class="muted">Use this form for professional or project-related messages. Do not submit passwords or sensitive personal information.</p>
-<form id="contactForm" novalidate>
-<label for="cName">Full Name</label><input id="cName" name="name" type="text" maxlength="80" required autocomplete="name">
-<small class="err" data-for="cName"></small>
-<label for="cEmail">Email Address</label><input id="cEmail" name="email" type="email" maxlength="120" required autocomplete="email">
-<small class="err" data-for="cEmail"></small>
-<label for="cSubject">Subject</label><input id="cSubject" name="subject" type="text" maxlength="120" required>
-<small class="err" data-for="cSubject"></small>
-<label for="cMessage">Message</label><textarea id="cMessage" name="message" rows="5" maxlength="2000" required></textarea>
-<small class="err" data-for="cMessage"></small>
-<button class="btn" type="submit" id="sendBtn"><span class="spinner" hidden></span><span class="lbl">Send message</span></button>
-</form>
-</div></section>
+  <section id="achievements" class="section">
+    <div class="container">
+      <h2 class="section-title">Coding Achievements</h2>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <h3>5</h3><p>GitHub Repositories</p>
+        </div>
+        <div class="stat-card">
+          <h3>107</h3><p>LeetCode Problems Solved</p>
+        </div>
+        <div class="stat-card">
+          <h3>26</h3><p>CodeChef Problems Solved</p>
+        </div>
+        <div class="stat-card">
+          <h3>8.59</h3><p>Academic CGPA</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section alternate">
+    <div class="container">
+      <h2 class="section-title">Contact Me</h2>
+      <p class="section-intro">Have a question or opportunity? Send me a message.</p>
+      <form id="contactForm">
+        <label for="name">Your Name</label>
+        <input id="name" name="name" type="text" required maxlength="100">
+
+        <label for="email">Email Address</label>
+        <input id="email" name="email" type="email" required maxlength="150">
+
+        <label for="message">Your Message</label>
+        <textarea id="message" name="message" rows="5" required maxlength="2000"></textarea>
+
+        <button type="submit" class="btn" id="submitBtn">Send Message</button>
+        <p id="formStatus" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
 </main>
 
-<footer class="foot"><div class="wrap">
-<p>© <span id="year"></span> Dhivya Dharshini. All rights reserved.</p>
-<p><a href="https://github.com/your-username" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://www.linkedin.com/in/your-profile" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
-</div></footer>
-<button id="topBtn" class="icon-btn top" aria-label="Scroll to top" hidden>↑</button>
-<div id="toasts" aria-live="polite"></div>
+<footer>
+  <p>© 2026 Dhivya Dharshini. All Rights Reserved.</p>
+  <a href="#home">Back to top ↑</a>
+</footer>
+
 <script src="script.js"></script>
 </body>
 </html>
