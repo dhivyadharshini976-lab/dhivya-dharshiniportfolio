@@ -1,97 +1,223 @@
 
 "use strict";
 
-/* ===== GOOGLE APPS SCRIPT CONFIGURATION ===== */
+/*
+  Dhivya Dharshini Portfolio
+  Mobile Navigation
+  Dark / Light Theme
+  Contact Form
+*/
+
+/* Add your deployed Google Apps Script Web App URL here */
 const GOOGLE_SCRIPT_URL = "";
 
-/* ===== MOBILE NAVIGATION ===== */
+/* MOBILE NAVIGATION */
+
 const menuBtn = document.getElementById("menuBtn");
 const navLinks = document.getElementById("navLinks");
 
-menuBtn.addEventListener("click", () => {
-  navLinks.classList.toggle("show");
-});
+if (menuBtn && navLinks) {
 
-document.querySelectorAll(".nav-links a").forEach(link => {
-  link.addEventListener("click", () => {
-    navLinks.classList.remove("show");
+  menuBtn.addEventListener("click", () => {
+
+    const isOpen = navLinks.classList.toggle("show");
+
+    menuBtn.setAttribute(
+      "aria-expanded",
+      String(isOpen)
+    );
+
   });
-});
 
-/* ===== DARK / LIGHT THEME ===== */
+  document.querySelectorAll(".nav-links a").forEach(link => {
+
+    link.addEventListener("click", () => {
+
+      navLinks.classList.remove("show");
+
+      menuBtn.setAttribute(
+        "aria-expanded",
+        "false"
+      );
+
+    });
+
+  });
+
+}
+
+
+/* DARK / LIGHT THEME */
+
 const themeBtn = document.getElementById("themeBtn");
 
 function applyTheme(theme) {
-  document.body.classList.toggle("dark", theme === "dark");
-  themeBtn.textContent = theme === "dark" ? "☀️" : "🌙";
+
+  document.body.classList.toggle(
+    "light",
+    theme === "light"
+  );
+
+  if (themeBtn) {
+
+    themeBtn.textContent =
+      theme === "light" ? "☾" : "☼";
+
+  }
+
 }
 
-const savedTheme = localStorage.getItem("portfolio_theme") || "light";
+let savedTheme = "dark";
+
+try {
+
+  savedTheme =
+    localStorage.getItem("portfolio_theme") || "dark";
+
+} catch (error) {
+
+  savedTheme = "dark";
+
+}
+
 applyTheme(savedTheme);
 
-themeBtn.addEventListener("click", () => {
-  const newTheme = document.body.classList.contains("dark")
-    ? "light"
-    : "dark";
+if (themeBtn) {
 
-  localStorage.setItem("portfolio_theme", newTheme);
-  applyTheme(newTheme);
-});
+  themeBtn.addEventListener("click", () => {
 
-/* ===== CONTACT FORM ===== */
-const contactForm = document.getElementById("contactForm");
-const submitBtn = document.getElementById("submitBtn");
-const formStatus = document.getElementById("formStatus");
+    const nextTheme =
+      document.body.classList.contains("light")
+        ? "dark"
+        : "light";
 
-contactForm.addEventListener("submit", async (event) => {
-  event.preventDefault();
+    try {
 
-  if (!contactForm.reportValidity()) return;
+      localStorage.setItem(
+        "portfolio_theme",
+        nextTheme
+      );
 
-  if (!GOOGLE_SCRIPT_URL) {
-    formStatus.textContent =
-      "Contact form setup is pending. Please try again later.";
-    return;
-  }
+    } catch (error) {
 
-  const formData = new FormData(contactForm);
+      // Theme still works even if localStorage is unavailable.
 
-  const data = {
-    name: String(formData.get("name")).trim(),
-    email: String(formData.get("email")).trim(),
-    message: String(formData.get("message")).trim()
-  };
+    }
 
-  if (!data.name || !data.email || !data.message) {
-    formStatus.textContent = "Please fill in all fields.";
-    return;
-  }
+    applyTheme(nextTheme);
 
-  submitBtn.disabled = true;
-  submitBtn.textContent = "Sending...";
-  formStatus.textContent = "";
+  });
 
-  try {
-    await fetch(GOOGLE_SCRIPT_URL, {
-      method: "POST",
-      mode: "no-cors",
-      headers: {
-        "Content-Type": "text/plain;charset=utf-8"
-      },
-      body: JSON.stringify(data)
-    });
+}
 
-    formStatus.textContent =
-      "Request sent. Please note that delivery could not be verified.";
 
-    contactForm.reset();
+/* CONTACT FORM */
 
-  } catch (error) {
-    formStatus.textContent =
-      "Unable to send your message. Please try again manually.";
-  } finally {
-    submitBtn.disabled = false;
-    submitBtn.textContent = "Send Message";
-  }
-});
+const contactForm =
+  document.getElementById("contactForm");
 
+const submitBtn =
+  document.getElementById("submitBtn");
+
+const formStatus =
+  document.getElementById("formStatus");
+
+
+if (contactForm && submitBtn && formStatus) {
+
+  contactForm.addEventListener("submit", async event => {
+
+    event.preventDefault();
+
+    if (!contactForm.reportValidity()) {
+      return;
+    }
+
+    if (!GOOGLE_SCRIPT_URL) {
+
+      formStatus.textContent =
+        "Contact form is not connected yet. Please add your Google Apps Script Web App URL in script.js.";
+
+      return;
+
+    }
+
+    const formData = new FormData(contactForm);
+
+    const data = {
+
+      name: String(
+        formData.get("name") || ""
+      ).trim(),
+
+      email: String(
+        formData.get("email") || ""
+      ).trim(),
+
+      message: String(
+        formData.get("message") || ""
+      ).trim()
+
+    };
+
+
+    if (
+      !data.name ||
+      !data.email ||
+      !data.message
+    ) {
+
+      formStatus.textContent =
+        "Please fill in all fields.";
+
+      return;
+
+    }
+
+
+    submitBtn.disabled = true;
+
+    submitBtn.textContent = "Sending...";
+
+    formStatus.textContent = "";
+
+
+    try {
+
+      await fetch(GOOGLE_SCRIPT_URL, {
+
+        method: "POST",
+
+        mode: "no-cors",
+
+        headers: {
+          "Content-Type": "text/plain;charset=utf-8"
+        },
+
+        body: JSON.stringify(data)
+
+      });
+
+      formStatus.textContent =
+        "Message submitted. Please verify delivery in your connected form destination.";
+
+      contactForm.reset();
+
+
+    } catch (error) {
+
+      formStatus.textContent =
+        "Unable to send your message. Please try again later.";
+
+    } finally {
+
+      submitBtn.disabled = false;
+
+      submitBtn.innerHTML =
+        'Send Message <span>↗</span>';
+
+    }
+
+  });
+
+}
